@@ -108,6 +108,7 @@ export default function App() {
       {/* 7. Footer */}
       <Footer
         onOpenContactModal={() => undefined}
+        onNavigateSection={handleNavigateSection}
       />
 
       {/* Interactive Modals */}

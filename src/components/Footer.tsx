@@ -6,11 +6,21 @@ import { COMPANY_CONTACT } from '../data/travelData';
 
 interface FooterProps {
   onOpenContactModal: () => void;
+  onNavigateSection: (sectionId: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
-  onOpenContactModal
+  onOpenContactModal,
+  onNavigateSection
 }) => {
+  const quickLinks = [
+    { name: 'Home', sectionId: 'hero-section' },
+    { name: 'Destinations', sectionId: 'destinations-section' },
+    { name: 'Tour Packages', sectionId: 'packages-section' },
+    { name: 'About', sectionId: 'about-section' },
+    { name: 'Contact', sectionId: 'contact-section' },
+  ];
+
   return (
     <footer id="contact-section" className="site-footer bg-[#07111D] text-slate-300 pt-16 pb-12 border-t border-slate-800 relative">
       
@@ -63,19 +73,20 @@ export const Footer: React.FC<FooterProps> = ({
               Quick Links
             </h4>
             <ul className="space-y-2.5 text-sm">
-              <li><a href="" className="hover:text-amber-400 transition-colors">Home</a></li>
-              <li>
-                <a href="" className="hover:text-amber-400 transition-colors">Destinations</a>
-              </li>
-              <li>
-                <a href="" className="hover:text-amber-400 transition-colors">Tour Packages</a>
-              </li>
-              <li>
-                <a href="" className="hover:text-amber-400 transition-colors">About</a>
-              </li>
-              <li>
-                <a href="" className="hover:text-amber-400 transition-colors">Terms &amp; Conditions</a>
-              </li>
+              {quickLinks.map(({ name, sectionId }) => (
+                <li key={sectionId}>
+                  <a
+                    href={`#${sectionId}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      onNavigateSection(sectionId);
+                    }}
+                    className="hover:text-amber-400 transition-colors"
+                  >
+                    {name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -110,14 +121,8 @@ export const Footer: React.FC<FooterProps> = ({
 
         </div>
 
-        {/* Accepted Payment Methods & Bottom Copyright/Legal Line */}
+        {/* Bottom Copyright/Legal Line */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-500">
-          
-          {/* Payment Method Badges */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <img src="https://travezy.co.uk/Images/Payments.webp" alt="Accepted payment methods" className="h-7 w-auto object-contain" />
-          </div>
-
           {/* Legal / Copyright Line */}
           <div className="text-center md:text-right space-y-1">
             <p>© 2026 Trip to World Ltd. All rights reserved.</p>
