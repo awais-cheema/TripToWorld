@@ -63,18 +63,18 @@ export const Footer: React.FC<FooterProps> = ({
               Quick Links
             </h4>
             <ul className="space-y-2.5 text-sm">
-              <li><a href="https://travezy.co.uk/index.html" className="hover:text-amber-400 transition-colors">Home</a></li>
+              <li><a href="" className="hover:text-amber-400 transition-colors">Home</a></li>
               <li>
-                <a href="https://travezy.co.uk/destinations.html" className="hover:text-amber-400 transition-colors">Destinations</a>
+                <a href="" className="hover:text-amber-400 transition-colors">Destinations</a>
               </li>
               <li>
-                <a href="https://travezy.co.uk/wp/tour" className="hover:text-amber-400 transition-colors">Tour Packages</a>
+                <a href="" className="hover:text-amber-400 transition-colors">Tour Packages</a>
               </li>
               <li>
-                <a href="https://travezy.co.uk/about.html" className="hover:text-amber-400 transition-colors">About</a>
+                <a href="" className="hover:text-amber-400 transition-colors">About</a>
               </li>
               <li>
-                <a href="https://travezy.co.uk/wp/terms-and-conditions" className="hover:text-amber-400 transition-colors">Terms &amp; Conditions</a>
+                <a href="" className="hover:text-amber-400 transition-colors">Terms &amp; Conditions</a>
               </li>
             </ul>
           </div>
